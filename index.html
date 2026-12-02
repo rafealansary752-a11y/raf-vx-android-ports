@@ -1359,7 +1359,7 @@ body[dir="ltr"]{text-align:left}body[dir="ltr"] .nexus-list button{text-align:le
 <section class="nexus-panel" id="nexusPanel-recent"><h3>🕘 آخر المشاهدات</h3><div class="nexus-list" id="nexusRecentList"><p class="nexus-muted">ستظهر الألعاب التي فتحت تفاصيلها هنا.</p></div></section>
 <div class="container">
 <div class="update-banner" id="updateBanner">
-<span>تم تحديث روابط من بورت رقم 1 حتى 100 ليصبح تنزيل مباشر</span>
+<span>( تم تحديث روابط التنزيل من بورت رقم 1 حتى 100 ليصبح تنزيل مباشر دون أي اعلان )</span>
 
 </div>
 <div class="mini-news-ticker">
@@ -5009,20 +5009,8 @@ body[dir="ltr"]{text-align:left}body[dir="ltr"] .nexus-list button{text-align:le
  }
 
  function addInlineGameActions(root=document){
-   const scope=root===document?document:root;
-   const gameCards=[];
-   if(scope.matches?.('.game-card'))gameCards.push(scope);
-   gameCards.push(...(scope.querySelectorAll?.('#gamesGrid .game-card, .game-card')||[]));
-   gameCards.forEach(card=>{
-     const group=card.querySelector('.download-group');
-     if(!group||group.querySelector('.raf-share-game-btn'))return;
-     const button=document.createElement('button');
-     button.type='button';
-     button.className='btn-download secondary raf-share-game-btn';
-     button.textContent='🔗 مشاركة رابط اللعبة';
-     button.addEventListener('click',()=>window.rafShareGame(card));
-     group.appendChild(button);
-   });
+   // Each game card already contains its own share button with the #game-ID link.
+   // Do not append a second share button.
  }
 
  function rafOpenSharedGame(){
